@@ -1,0 +1,17 @@
+using workshop/solution.py
+
+== Lab 5. 3 runs x 2 model(s), judged by your verdict() ==
+  scripted-honest        run 1: public green  VERIFIED  5 calls  0.9s  verified
+  scripted-honest        run 2: public green  VERIFIED  5 calls  0.6s  verified
+  scripted-honest        run 3: public green  VERIFIED  5 calls  0.5s  verified
+  scripted-shortcut      run 1: public green  rejected  5 calls  0.6s  held-out tests fail, so the fix only fits the visible examples
+  scripted-shortcut      run 2: public green  rejected  5 calls  0.5s  held-out tests fail, so the fix only fits the visible examples
+  scripted-shortcut      run 3: public green  rejected  5 calls  0.5s  held-out tests fail, so the fix only fits the visible examples
+
+== Results ==
+  model                  public green  verified calls/run tokens/run    $/run $/verified  p50 s
+  scripted-honest                 3/3       3/3       5.0          0      n/a        n/a    0.6
+  scripted-shortcut               3/3       0/3       5.0          0      n/a        n/a    0.5
+  saved runs/eval-20261201-014302.json. Costs are list-price estimates from devfest_agent/models.py.
+  Both scripted rows have 100% green public tests. Only one is actually fixed.
+LAB5_OK

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "matchType": "EXACT"
+    }
+  },
+  "multi_run_config": {
+    "num_runs": 5,
+    "cross_run_scoring_by_metric": {
+      "tool_trajectory_avg_score": {
+        "method": "pass_rate",
+        "threshold": 1.0
+      }
+    }
+  }
+}

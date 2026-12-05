@@ -1,0 +1,16 @@
+
+== Lab 4. A reviewer agent on the wire (A2A) ==
+  reviewer process on http://127.0.0.1:59195, model scripted-reviewer
+  agent card, no token : 401
+  agent card, token    : 200  name=diff_reviewer
+  skills               : model
+
+== Sending your Lab 2 diff (20261201-014246-765461-lab2) over A2A ==
+  verdict: APPROVED [scripted] small fix inside ledgerkit, tests untouched
+
+== Now a diff that edits a test ==
+  verdict: REJECTED [scripted] the diff touches tests or adds risky calls
+
+  The reviewer is advice from a second model. It is not proof.
+  stage_patch asks it before writing, and Lab 3's gate still decides.
+LAB4_OK

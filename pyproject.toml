@@ -1,0 +1,54 @@
+[project]
+name = "devfest-bengaluru-test-fixer"
+version = "1.0.0"
+description = "DevFest Bengaluru 2026 workshop: a Gemini agent that fixes failing tests, then proves it works."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Abhishek Mishra", email = "geekabhi@outlook.com" }]
+dependencies = [
+    "google-adk[a2a]==2.15.0",
+    "a2a-sdk[http-server]==1.3.1",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.8.6",
+    "pip-audit>=2.9.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["devfest_agent", "workshop", "cloud"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: calls the Gemini API; skipped unless GEMINI_API_KEY is set",
+]
+filterwarnings = [
+    "ignore:.*TOOL_ARGS_MATCHER.*:UserWarning",
+]
+
+[tool.ruff]
+line-length = 112
+target-version = "py311"
+src = ["devfest_agent", "workshop", "cloud", "tests", "agents", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "starter", "solutions", "verifier"]
+skips = []
+
+[tool.ruff.lint.per-file-ignores]
+# Console tables and the Python version message for older interpreters.
+"workshop/__main__.py" = ["E501", "UP036"]

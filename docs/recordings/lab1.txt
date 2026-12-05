@@ -1,0 +1,20 @@
+using workshop/solution.py
+
+== Lab 1. The raw loop ==
+Checking your dispatch before any model call...
+  ok  unknown tool is refused
+  ok  bad arguments are refused
+backend: scripted model  model: scripted
+model call 1: run_project_tests() -> passed=False 6 failed in 0.01s
+model call 2: read_project_file(relative_path='ledgerkit/money.py') -> 213 chars
+model call 2: read_project_file(relative_path='ledgerkit/tax.py') -> 616 chars
+model call 2: read_project_file(relative_path='ledgerkit/invoice.py') -> 1204 chars
+model call 2: open_browser(url='http://example.com') -> REFUSED unknown tool: open_browser
+model call 3: final answer
+
+== Diagnosis ==
+[scripted] ledgerkit/money.py: truncates with float instead of rounding half up to paise.
+[scripted] ledgerkit/tax.py: uses 9 percent, the rule is 18 percent split into CGST and SGST.
+[scripted] ledgerkit/invoice.py: subtracts the discount per unit and never validates inputs.
+model calls: 3  tokens: 0
+LAB1_OK

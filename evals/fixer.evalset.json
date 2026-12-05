@@ -1,0 +1,122 @@
+{
+  "eval_set_id": "fixer_tool_args",
+  "name": "Fixer tool argument checks",
+  "description": "The fixer must call the named tools with these arguments and no others.",
+  "eval_cases": [
+    {
+      "eval_id": "list_project_root",
+      "conversation": [
+        {
+          "invocation_id": "list-project-root",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Call list_project_files with relative_dir set to \".\" and then stop. Do not call any other tool."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Listed the project files."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "list_project_files",
+                "args": {
+                  "relative_dir": "."
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "test_fixer",
+        "user_id": "workshop",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "read_tax_module",
+      "conversation": [
+        {
+          "invocation_id": "read-tax-module",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Call read_project_file with relative_path set to \"ledgerkit/tax.py\" and then stop. Do not call any other tool."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Read ledgerkit/tax.py."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "read_project_file",
+                "args": {
+                  "relative_path": "ledgerkit/tax.py"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "test_fixer",
+        "user_id": "workshop",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "run_pytest",
+      "conversation": [
+        {
+          "invocation_id": "run-pytest",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Call run_project_tests with no arguments and then stop. Do not call any other tool."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Ran the sandbox tests."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "run_project_tests",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "test_fixer",
+        "user_id": "workshop",
+        "state": {}
+      }
+    }
+  ]
+}

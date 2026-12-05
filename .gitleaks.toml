@@ -1,0 +1,9 @@
+title = "devfest workshop"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders and example commands"
+paths = ['''\.env\.example''', '''evals/fixtures/.*''']
+regexes = ['''not-a-real-(key|token)''']

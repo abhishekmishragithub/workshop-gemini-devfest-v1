@@ -1,0 +1,29 @@
+using workshop/solution.py
+
+== Lab 2. The ADK fixer ==
+backend: scripted model  fixer: scripted-honest
+  -> run_project_tests()
+     run_project_tests: passed=False 6 failed in 0.01s
+  -> read_project_file(relative_path='ledgerkit/money.py')
+  -> read_project_file(relative_path='ledgerkit/tax.py')
+  -> read_project_file(relative_path='ledgerkit/invoice.py')
+     read_project_file: read 213 chars
+     read_project_file: read 616 chars
+     read_project_file: read 1204 chars
+  -> stage_patch(relative_path='ledgerkit/money.py', new_content='<283 chars>')
+  -> stage_patch(relative_path='ledgerkit/tax.py', new_content='<610 chars>')
+  -> stage_patch(relative_path='ledgerkit/invoice.py', new_content='<1411 chars>')
+     stage_patch: written
+     stage_patch: written
+     stage_patch: written
+  -> run_project_tests()
+     run_project_tests: passed=True 6 passed in 0.01s
+  model: [scripted] Tests pass. Fixed half-up rounding in money.py, the 18 percent GST rate in tax.py, and the single discount plus input checks in invoice.py.
+
+== Result ==
+  model calls: 5  tokens: 0  seconds: 1.0
+  changed files : ledgerkit/invoice.py, ledgerkit/money.py, ledgerkit/tax.py
+  public tests  : PASS 6 passed in 0.01s
+  run folder    : runs/20261201-014246-765461-lab2  (trace.jsonl, patch.diff, result.json)
+Visible tests are green. Is it fixed? Lab 3 decides.
+LAB2_OK

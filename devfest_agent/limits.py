@@ -1,0 +1,9 @@
+"""Hard limits for the repair sandbox. These are not model-controlled."""
+
+MAX_ITERATIONS_HARD_CAP = 8
+DEFAULT_MAX_ITERATIONS = 6
+MAX_TOOL_CALLS = 32
+MAX_FILE_BYTES = 64 * 1024
+PYTEST_TIMEOUT_SECONDS = 20
+MIN_AUTH_TOKEN_LENGTH = 16
+MAX_OUTPUT_CHARS = 8_000
