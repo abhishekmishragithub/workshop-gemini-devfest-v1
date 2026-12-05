@@ -2,6 +2,8 @@
 
 Hands-on workshop, DevFest Bengaluru 2026, Saturday 5 December, 2:00 to 3:00 pm. 60 minutes. Intermediate to advanced. Python.
 
+Slides: [slides/prove-it-works.pdf](slides/prove-it-works.pdf). Step by step: [FOLLOW_ALONG.md](FOLLOW_ALONG.md).
+
 Most agent demos stop at "the tests went green". In this one the agent fixes a broken billing library, and then something it cannot see or touch decides whether the fix is real.
 
 ```text
